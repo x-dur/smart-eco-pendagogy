@@ -83,3 +83,37 @@ npm run build
 ```
 
 - Jalankan server lokal untuk verifikasi UI dan navigasi role.
+
+## Compliance Summary
+
+### Auth & Security
+- UI login dan mock auth token/cookie telah diimplementasikan.
+- Middleware melindungi route `/siswa`, `/guru`, dan `/admin`.
+- `services/api.ts` menambahkan header `Authorization: Bearer <token>` untuk request API.
+- Belum ada implementasi backend nyata untuk validasi kredensial, password hashing, JWT refresh, atau pengecekan role di endpoint.
+
+### Student Learning Flow
+- Siswa dapat login dan melihat dashboard ringkasan aktivitas.
+- Tersedia halaman misi (`/siswa/misi`), jurnal refleksi (`/siswa/jurnal`), lembar pembiasaan (`/siswa/pembiasaan`), kuis (`/siswa/kuis`), dan sensor (`/siswa/sensor`).
+- Aktifitas pengumpulan misi dan penyimpanan jurnal masih berbasis mock/UI; belum ada persistence backend.
+
+### Admin Content Management
+- Halaman admin konten (`/admin/konten`) tersedia dengan tabel konten dan modal upload.
+- UI mendukung metadata judul, tipe konten, fase, topik, dan penandaan konten lokal.
+- File upload belum terhubung ke storage/backend nyata.
+
+### Teacher Monitoring
+- Dashboard guru (`/guru/beranda`) tersedia.
+- Halaman laporan guru (`/guru/laporan`) dan review jurnal (`/guru/jurnal`) tersedia sebagai UI.
+- Proses komentar jurnal, penilaian misi, dan pembuatan kuis masih bersifat mock/placeholder.
+
+### Sensor Integration
+- Halaman sensor siswa tersedia.
+- Belum ada endpoint backend IoT nyata atau mekanisme polling/WebSocket untuk update real-time.
+
+## Implemented FR/UI Coverage
+- FR-01, FR-01.1, FR-02, FR-03, FR-04, FR-04.1, FR-05, FR-06, FR-07, FR-08, FR-08.1, FR-09, FR-10, FR-11, FR-11.1 memiliki halaman UI di aplikasi.
+- Sebagian besar FR yang menyebutkan API endpoint masih membutuhkan implementasi backend.
+
+## Notes
+- Jika Anda ingin, saya dapat melanjutkan dengan menambahkan mock API routes (`app/api/*`) untuk lebih mendekati dokumentasi backend yang disyaratkan.
